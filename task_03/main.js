@@ -1,3 +1,5 @@
+const http = require("node:http");
+
 function calculateGreatestCommonDivisor(firstNumber, secondNumber) {
     while (secondNumber !== 0n) {
         const remainder = firstNumber % secondNumber;
@@ -22,10 +24,12 @@ function isNaturalNumber(value) {
     return /^[0-9]+$/.test(value) && BigInt(value) > 0n;
 }
 
-console.log(isNaturalNumber("12"));
-console.log(isNaturalNumber("0"));
-console.log(isNaturalNumber("-5"));
-console.log(isNaturalNumber("3.14"));
-console.log(isNaturalNumber("abc"));
-console.log(isNaturalNumber(""));
-console.log(isNaturalNumber(null));
+const server = http.createServer((request, response) => {
+    response.end("Hello, World!");
+});
+
+const port = 3000;
+
+server.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}`);
+});

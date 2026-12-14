@@ -1,3 +1,4 @@
+
 const http = require("node:http");
 
 function calculateGreatestCommonDivisor(firstNumber, secondNumber) {
@@ -25,7 +26,26 @@ function isNaturalNumber(value) {
 }
 
 const server = http.createServer((request, response) => {
-    response.end("Hello, World!");
+    const requestUrl = new URL(request.url, "http://localhost");
+
+    const x = requestUrl.searchParams.get("x");
+    const y = requestUrl.searchParams.get("y");
+
+    response.setHeader("Content-Type", "text/plain");
+
+    if (!isNaturalNumber(x) || !isNaturalNumber(y)) {
+        return response.end("NaN");
+    }
+
+    const firstNumber = BigInt(x);
+    const secondNumber = BigInt(y);
+
+    const result = calculateLeastCommonMultiple(
+        firstNumber,
+        secondNumber
+    );
+
+    response.end(result.toString());
 });
 
 const port = 3000;

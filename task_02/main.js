@@ -1,3 +1,4 @@
+
 const fileSystem = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
@@ -48,4 +49,11 @@ hashesWithSortingKeys.sort((firstHash, secondHash) => {
     return 0;
 });
 
-console.log(hashesWithSortingKeys);
+const sortedHashes = hashesWithSortingKeys.map(
+    fileHash => fileHash.hash
+);
+
+const combinedHashes = sortedHashes.join("");
+
+console.log(`Total hashes: ${sortedHashes.length}`);
+console.log(`Combined length: ${combinedHashes.length}`);

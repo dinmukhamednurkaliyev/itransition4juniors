@@ -25,13 +25,33 @@ function isNaturalNumber(value) {
     return /^[0-9]+$/.test(value) && BigInt(value) > 0n;
 }
 
+const email = process.argv[2];
+
+if (!email) {
+    throw new Error("Email is required.");
+}
+
+const route = "/" + email.replace(/[^a-zA-Z0-9]/g, "_");
+
 const server = http.createServer((request, response) => {
     const requestUrl = new URL(request.url, "http://localhost");
 
+    response.setHeader("Content-Type", "text/plain");
+
+    if (requestUrl.pathname !== route) {
+        response.statusCode = 404;
+        return response.end("Not Found");
+    }
+
+    if (request.method !== "GET") {
+        response.statusCode = 405;
+        response.setHeader("Allow", "GET");
+
+        return response.end("Method Not Allowed");
+    }
+
     const x = requestUrl.searchParams.get("x");
     const y = requestUrl.searchParams.get("y");
-
-    response.setHeader("Content-Type", "text/plain");
 
     if (!isNaturalNumber(x) || !isNaturalNumber(y)) {
         return response.end("NaN");
@@ -51,5 +71,5 @@ const server = http.createServer((request, response) => {
 const port = 3000;
 
 server.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
+    console.log(`Server is running on http://localhost:${port}${route}`);
 });

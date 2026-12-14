@@ -25,7 +25,7 @@ function isNaturalNumber(value) {
     return /^[0-9]+$/.test(value) && BigInt(value) > 0n;
 }
 
-const email = process.argv[2];
+const email = process.argv[2] || process.env.REGISTRATION_EMAIL;
 
 if (!email) {
     throw new Error("Email is required.");
@@ -68,8 +68,8 @@ const server = http.createServer((request, response) => {
     response.end(result.toString());
 });
 
-const port = 3000;
+const port = Number(process.env.PORT || 3000);
 
-server.listen(port, () => {
+server.listen(port, "0.0.0.0", () => {
     console.log(`Server is running on http://localhost:${port}${route}`);
 });

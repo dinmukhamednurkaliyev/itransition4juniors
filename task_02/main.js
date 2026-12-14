@@ -28,6 +28,10 @@ const directoryPath = path.join(__dirname, "files");
 const fileNames = fileSystem.readdirSync(directoryPath)
     .filter(fileName => fileName.endsWith(".data"));
 
+if (fileNames.length !== 256) {
+    throw new Error("Expected exactly 256 files.");
+}
+
 const fileHashes = fileNames.map(fileName => {
     const filePath = path.join(directoryPath, fileName);
     const fileContent = fileSystem.readFileSync(filePath);

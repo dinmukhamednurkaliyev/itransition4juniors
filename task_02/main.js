@@ -1,4 +1,3 @@
-
 const fileSystem = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
@@ -37,5 +36,16 @@ const hashesWithSortingKeys = fileHashes.map(fileHash => {
     };
 });
 
-console.log(hashesWithSortingKeys[0]);
-console.log(`Total hashes: ${hashesWithSortingKeys.length}`);
+hashesWithSortingKeys.sort((firstHash, secondHash) => {
+    if (firstHash.sortingKey < secondHash.sortingKey) {
+        return -1;
+    }
+
+    if (firstHash.sortingKey > secondHash.sortingKey) {
+        return 1;
+    }
+
+    return 0;
+});
+
+console.log(hashesWithSortingKeys);

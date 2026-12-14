@@ -16,6 +16,13 @@ function calculateSortingKey(hash) {
     return sortingKey;
 }
 
+const email = process.argv[2];
+
+if (!email) {
+    throw new Error("Email is required.");
+}
+
+const normalizedEmail = email.toLowerCase();
 const directoryPath = path.join(__dirname, "files");
 
 const fileNames = fileSystem.readdirSync(directoryPath)
@@ -54,6 +61,10 @@ const sortedHashes = hashesWithSortingKeys.map(
 );
 
 const combinedHashes = sortedHashes.join("");
+const combinedContent = combinedHashes + normalizedEmail;
 
-console.log(`Total hashes: ${sortedHashes.length}`);
-console.log(`Combined length: ${combinedHashes.length}`);
+const finalHash = crypto.createHash("sha3-256")
+    .update(combinedContent)
+    .digest("hex");
+
+console.log(finalHash);

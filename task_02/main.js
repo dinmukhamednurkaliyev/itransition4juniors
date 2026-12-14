@@ -3,6 +3,19 @@ const fileSystem = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 
+function calculateSortingKey(hash) {
+    let sortingKey = 1n;
+
+    for (const digit of hash) {
+        const decimalValue = parseInt(digit, 16);
+        const digitValue = BigInt(decimalValue + 1);
+
+        sortingKey *= digitValue;
+    }
+
+    return sortingKey;
+}
+
 const directoryPath = path.join(__dirname, "files");
 
 const fileNames = fileSystem.readdirSync(directoryPath)
@@ -17,5 +30,12 @@ const fileHashes = fileNames.map(fileName => {
         .digest("hex");
 });
 
-console.log(fileHashes);
-console.log(`Total hashes: ${fileHashes.length}`);
+const hashesWithSortingKeys = fileHashes.map(fileHash => {
+    return {
+        hash: fileHash,
+        sortingKey: calculateSortingKey(fileHash)
+    };
+});
+
+console.log(hashesWithSortingKeys[0]);
+console.log(`Total hashes: ${hashesWithSortingKeys.length}`);

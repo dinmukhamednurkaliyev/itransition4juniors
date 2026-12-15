@@ -1,0 +1,79 @@
+# =============================================================================
+# Tool versions
+# =============================================================================
+
+[tools]
+bun = "1.4.5"
+
+
+# =============================================================================
+# Dependency management
+# =============================================================================
+
+[tasks."dependencies:install"]
+description = "Install project dependencies"
+run = "bun install"
+
+[tasks."dependencies:verify"]
+description = "Install locked dependencies"
+run = "bun ci"
+
+[tasks."dependencies:outdated"]
+description = "List outdated dependencies"
+run = "bun outdated"
+
+
+# =============================================================================
+# Static analysis
+# =============================================================================
+
+[tasks."analysis:types"]
+description = "Check TypeScript types"
+run = "bunx --bun --no-install tsc --build"
+
+[tasks."lint:check"]
+description = "Check source code quality"
+run = "bunx --bun --no-install oxlint --deny-warnings ."
+
+[tasks."lint:fix"]
+description = "Apply safe lint fixes"
+run = "bunx --bun --no-install oxlint --fix ."
+
+
+# =============================================================================
+# Web development
+# =============================================================================
+
+[tasks."development:start"]
+description = "Start the development server"
+run = "bunx --bun --no-install vite"
+
+[tasks."build:production"]
+description = "Build the production application"
+run = "bunx --bun --no-install vite build"
+
+[tasks."preview:production"]
+description = "Preview the production application"
+run = "bunx --bun --no-install vite preview"
+
+
+# =============================================================================
+# Security auditing
+# =============================================================================
+
+[tasks."security:audit"]
+description = "Audit project dependencies"
+run = "bun audit"
+
+
+# =============================================================================
+# Workflow automation
+# =============================================================================
+
+[tasks.verify]
+description = "Run complete project validation"
+depends = [
+  "analysis:types",
+  "lint:check",
+  "build:production",
+]

@@ -1,8 +1,35 @@
-@import 'tailwindcss';
+@layer tokens, base, components;
+
+@layer tokens {
+  :root {
+    --font-family-primary: system-ui, sans-serif;
+
+    --font-size-heading: 2rem;
+    --font-size-section: 1.25rem;
+
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+  }
+}
 
 @layer base {
-  h1 {
-    font-size: 2rem;
-    font-weight: 700;
+  body {
+    font-family: var(--font-family-primary);
+  }
+}
+
+@layer components {
+  .game-title {
+    font-size: var(--font-size-heading);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .section-title {
+    font-size: var(--font-size-section);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .button {
+    cursor: pointer;
   }
 }

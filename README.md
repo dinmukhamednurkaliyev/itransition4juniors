@@ -11,7 +11,9 @@ Personal repository for the Itransition4Juniors Frontend Development training pr
 
 ## Tasks
 
-| Task | Description |
-|---|---|
-| Task 01 | Longest Common Substring |
-| Task 02 | File Processing and SHA3-256 Hashing |
+| Task | Description | Status |
+|---|---|---|
+| Task 01 | Longest Common Substring | Completed |
+| Task 02 | File Processing and SHA3-256 Hashing | Completed |
+| Task 03 | Least Common Multiple HTTP API | Completed |
+| Task 04 | Configurable Rock Paper Scissors Web Game | In Progress |

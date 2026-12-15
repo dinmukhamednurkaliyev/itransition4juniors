@@ -96,11 +96,11 @@ The assignment does not require:
 
 The default configuration contains three moves:
 
-| Move | Defeats | Loses To |
-| --- | --- | --- |
-| Rock | Scissors | Paper |
-| Paper | Rock | Scissors |
-| Scissors | Paper | Rock |
+| Move     | Defeats  | Loses To |
+| -------- | -------- | -------- |
+| Rock     | Scissors | Paper    |
+| Paper    | Rock     | Scissors |
+| Scissors | Paper    | Rock     |
 
 The planned generalized rule uses an ordered collection containing an odd number of moves.
 

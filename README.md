@@ -5,6 +5,10 @@ Personal repository for the Itransition4Juniors Frontend Development training pr
 ## Technology Stack
 
 - JavaScript
+- TypeScript
+- React
+- Vite
+- Tailwind CSS
 - Node.js
 - Git
 - mise

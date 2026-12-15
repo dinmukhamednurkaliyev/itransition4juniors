@@ -1,3 +1,4 @@
+
 # =============================================================================
 # Tool versions
 # =============================================================================
@@ -14,8 +15,8 @@ description = "Install project dependencies"
 run = "bun install"
 
 [tasks."dependencies:verify"]
-description = "Install locked dependencies"
-run = "bun ci"
+description = "Install dependencies without modifying the lockfile"
+run = "bun install --frozen-lockfile"
 
 [tasks."dependencies:outdated"]
 description = "List outdated dependencies"

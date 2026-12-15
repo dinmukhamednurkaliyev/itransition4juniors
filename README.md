@@ -1,6 +1,10 @@
-# Itransition Trainee
+<p align="center">
+  <img src="./assets/banner.png" alt="Itransition" width="100%" />
+</p>
 
-Personal repository for the Itransition4Juniors Frontend Development training program.
+# Frontend Development Training
+
+Personal repository for the Itransition training program.
 
 ## Tasks
 

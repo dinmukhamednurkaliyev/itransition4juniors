@@ -1,35 +1,6 @@
-@layer tokens, base, components;
+@layer base, tokens, components, game;
 
-@layer tokens {
-  :root {
-    --font-family-primary: system-ui, sans-serif;
-
-    --font-size-heading: 2rem;
-    --font-size-section: 1.25rem;
-
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
-  }
-}
-
-@layer base {
-  body {
-    font-family: var(--font-family-primary);
-  }
-}
-
-@layer components {
-  .game-title {
-    font-size: var(--font-size-heading);
-    font-weight: var(--font-weight-bold);
-  }
-
-  .section-title {
-    font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .button {
-    cursor: pointer;
-  }
-}
+@import './appearance/base.css' layer(base);
+@import './appearance/tokens.css' layer(tokens);
+@import './appearance/components.css' layer(components);
+@import './appearance/game.css' layer(game);

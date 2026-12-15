@@ -2,17 +2,6 @@
 
 Personal repository for the Itransition4Juniors Frontend Development training program.
 
-## Technology Stack
-
-- JavaScript
-- TypeScript
-- React
-- Vite
-- Tailwind CSS
-- Node.js
-- Git
-- mise
-
 ## Tasks
 
 | Task | Description | Status |

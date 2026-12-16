@@ -13,6 +13,13 @@
   border-block-end: 1px solid var(--color-border);
 }
 
+.game-content {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-4);
+}
+
 .game-arena {
   display: flex;
   flex-direction: column;
@@ -20,13 +27,13 @@
   gap: var(--spacing-8);
 }
 
+.game-heading {
+  display: grid;
+  gap: var(--spacing-2);
+  text-align: center;
+}
+
 .game-moves {
   display: flex;
   gap: var(--spacing-6);
-}
-.game-content {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  padding: var(--spacing-4);
 }

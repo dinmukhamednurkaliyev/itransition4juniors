@@ -1,11 +1,18 @@
 .game-title {
-  font-size: var(--font-size-heading);
+  font-size: var(--font-size-section);
   font-weight: var(--font-weight-bold);
 }
 
-.section-title {
-  font-size: var(--font-size-section);
+.game-mode {
+  font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
 }
 
 .game-move {
@@ -17,6 +24,7 @@
   width: 9.5rem;
   min-height: 9rem;
   border-radius: var(--border-radius-extra-large);
+  font-weight: var(--font-weight-semibold);
 }
 
 .game-move-image {

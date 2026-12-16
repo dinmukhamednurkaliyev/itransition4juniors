@@ -22,17 +22,19 @@ export default function App() {
         <section className="game-arena">
           <h2 className="section-title">{translate('game.chooseMove')}</h2>
 
-          <button type="button" className="button">
-            {translate('moves.rock')}
-          </button>
+          <div className="game-moves">
+            <button type="button" className="button">
+              {translate('moves.rock')}
+            </button>
 
-          <button type="button" className="button">
-            {translate('moves.paper')}
-          </button>
+            <button type="button" className="button">
+              {translate('moves.paper')}
+            </button>
 
-          <button type="button" className="button">
-            {translate('moves.scissors')}
-          </button>
+            <button type="button" className="button">
+              {translate('moves.scissors')}
+            </button>
+          </div>
         </section>
       </main>
 

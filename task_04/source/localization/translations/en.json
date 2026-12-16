@@ -1,6 +1,7 @@
 {
   "game": {
     "title": "Rock Paper Scissors",
+    "mode": "Player vs Computer",
     "chooseMove": "Choose your move"
   },
   "moves": {

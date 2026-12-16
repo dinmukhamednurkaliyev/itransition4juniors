@@ -1,6 +1,6 @@
-import rock from './moves/rock.svg';
-import paper from './moves/paper.svg';
-import scissors from './moves/scissors.svg';
+import rock from './rock.svg';
+import paper from './paper.svg';
+import scissors from './scissors.svg';
 
 export const images = {
   moves: {

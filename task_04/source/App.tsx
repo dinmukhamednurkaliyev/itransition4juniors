@@ -25,8 +25,7 @@ export default function App() {
 
           <div className="game-moves">
             <button type="button" className="button game-move">
-              <img className="game-move-image" src={images.moves.rock
-              } alt="" />
+              <img className="game-move-image" src={images.moves.rock} alt="" />
               {translate('moves.rock')}
             </button>
             <button type="button" className="button game-move">

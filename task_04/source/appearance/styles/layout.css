@@ -4,6 +4,14 @@
   min-height: 100dvh;
 }
 
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4);
+  gap: var(--spacing-3);
+}
+
 .game-content {
   flex: 1;
 }

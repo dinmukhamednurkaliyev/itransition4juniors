@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Settings } from 'lucide-react';
 
 export default function App() {
   const { t: translate } = useTranslation();
@@ -6,20 +7,20 @@ export default function App() {
   return (
     <>
       <header className="game-header">
-        <h1 className="game-title">
-          {translate('game.title')}
-        </h1>
+        <h1 className="game-title">{translate('game.title')}</h1>
 
-        <button type="button" className="button">
-          {translate('settings.title')}
+        <button
+          type="button"
+          className="button button-icon-only"
+          aria-label={translate('settings.title')}
+        >
+          <Settings aria-hidden="true" />
         </button>
       </header>
 
       <main className="game-content">
         <section className="game-arena">
-          <h2 className="section-title">
-            {translate('game.chooseMove')}
-          </h2>
+          <h2 className="section-title">{translate('game.chooseMove')}</h2>
 
           <button type="button" className="button">
             {translate('moves.rock')}

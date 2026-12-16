@@ -10,8 +10,8 @@
   align-items: center;
   padding: var(--spacing-4);
   gap: var(--spacing-3);
+  border-block-end: 1px solid var(--color-border);
 }
-
 .game-content {
   flex: 1;
 }

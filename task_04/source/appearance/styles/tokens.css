@@ -54,10 +54,12 @@
 
   /* Colors */
 
+  --color-background: #ffffff;
+  --color-surface: #f9fafe;
+  --color-border: #d1d5db;
+  --color-text-primary: #181c2d;
+
   --color-primary: #7c3aed;
   --color-primary-hover: #6d28d9;
   --color-primary-surface: #ece6fc;
-  --color-text-primary: #181c2d;
-  --color-surface: #f9fafe;
-  --color-border: #e4e6eb;
 }

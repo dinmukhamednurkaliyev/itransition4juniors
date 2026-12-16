@@ -32,3 +32,8 @@
   height: 4rem;
   object-fit: contain;
 }
+
+.game-footer {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}

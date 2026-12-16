@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Settings } from 'lucide-react';
 
+import { images } from './appearance/images/images';
 export default function App() {
   const { t: translate } = useTranslation();
 
@@ -24,14 +25,16 @@ export default function App() {
 
           <div className="game-moves">
             <button type="button" className="button game-move">
+              <img className="game-move-image" src={images.moves.rock
+              } alt="" />
               {translate('moves.rock')}
             </button>
-
             <button type="button" className="button game-move">
+              <img className="game-move-image" src={images.moves.paper} alt="" />
               {translate('moves.paper')}
             </button>
-
             <button type="button" className="button game-move">
+              <img className="game-move-image" src={images.moves.scissors} alt="" />
               {translate('moves.scissors')}
             </button>
           </div>

@@ -27,4 +27,6 @@
   padding: var(--spacing-2);
   display: inline-grid;
   place-items: center;
+  border: none;
+  background-color: transparent;
 }

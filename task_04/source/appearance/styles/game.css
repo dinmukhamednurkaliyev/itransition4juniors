@@ -7,3 +7,9 @@
   font-size: var(--font-size-section);
   font-weight: var(--font-weight-semibold);
 }
+
+.game-move {
+  width: 9.5rem;
+  min-height: 9rem;
+  border-radius: var(--border-radius-extra-large);
+}

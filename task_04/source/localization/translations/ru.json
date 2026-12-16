@@ -1,0 +1,17 @@
+{
+  "game": {
+    "title": "Камень, ножницы, бумага",
+    "chooseMove": "Выберите свой ход"
+  },
+  "moves": {
+    "rock": "Камень",
+    "paper": "Бумага",
+    "scissors": "Ножницы"
+  },
+  "settings": {
+    "title": "Настройки"
+  },
+  "footer": {
+    "description": "ItransitionTrainee — Задание 04"
+  }
+}

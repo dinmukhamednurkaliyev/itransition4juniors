@@ -1,0 +1,17 @@
+{
+  "game": {
+    "title": "Rock Paper Scissors",
+    "chooseMove": "Choose your move"
+  },
+  "moves": {
+    "rock": "Rock",
+    "paper": "Paper",
+    "scissors": "Scissors"
+  },
+  "settings": {
+    "title": "Settings"
+  },
+  "footer": {
+    "description": "ItransitionTrainee — Task 04"
+  }
+}

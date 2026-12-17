@@ -1,24 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { Settings } from 'lucide-react';
 
 import { images } from './appearance/images/images';
+import AppHeader from './components/AppHeader';
+import AppFooter from './components/AppFooter';
 
 export default function App() {
   const { t: translate } = useTranslation();
 
   return (
     <>
-      <header className="app-header">
-        <h1 className="app-title">{translate('game.title')}</h1>
-
-        <button
-          type="button"
-          className="button button-icon-only"
-          aria-label={translate('settings.title')}
-        >
-          <Settings aria-hidden="true" />
-        </button>
-      </header>
+      <AppHeader />
 
       <main className="app-content">
         <section className="game">
@@ -46,9 +37,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="app-footer">
-        <p>{translate('footer.description')}</p>
-      </footer>
+      <AppFooter />
     </>
   );
 }

@@ -39,6 +39,14 @@
 }
 
 @media (width < 768px) {
+  .game-title {
+    font-size: var(--font-size-body);
+  }
+
+  .section-title {
+    font-size: var(--font-size-subheading);
+  }
+
   .game-move {
     width: 100%;
     min-height: 4rem;

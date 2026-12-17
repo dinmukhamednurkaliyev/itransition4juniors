@@ -15,8 +15,8 @@
 
   /* Typography — responsive roles */
 
-  --font-size-game-title: var(--font-size-body);
-  --font-size-section-title: var(--font-size-subheading);
+  --font-size-app-title: var(--font-size-body);
+  --font-size-game-prompt: var(--font-size-subheading);
 
   /* Typography — font weight */
 
@@ -46,14 +46,14 @@
 
   /* Spacing — responsive roles */
 
-  --spacing-game-moves: var(--spacing-3);
+  --spacing-move-list: var(--spacing-3);
 
   /* Component sizes */
 
   --size-button-minimum: 2.75rem;
-  --size-game-move-width: 100%;
-  --size-game-move-min-height: 4rem;
-  --size-game-move-image: 2.5rem;
+  --size-move-button-width: 100%;
+  --size-move-button-min-height: 4rem;
+  --size-move-button-image: 2.5rem;
 
   /* Border radius */
 
@@ -84,11 +84,11 @@
 
 @media (width >= 768px) {
   :root {
-    --font-size-game-title: var(--font-size-section);
-    --font-size-section-title: var(--font-size-heading);
-    --spacing-game-moves: var(--spacing-6);
-    --size-game-move-width: 9.5rem;
-    --size-game-move-min-height: 9rem;
-    --size-game-move-image: 4rem;
+    --font-size-app-title: var(--font-size-section);
+    --font-size-game-prompt: var(--font-size-heading);
+    --spacing-move-list: var(--spacing-6);
+    --size-move-button-width: 9.5rem;
+    --size-move-button-min-height: 9rem;
+    --size-move-button-image: 4rem;
   }
 }

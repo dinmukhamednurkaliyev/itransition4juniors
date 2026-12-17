@@ -1,8 +1,3 @@
-.game-title {
-  font-size: var(--font-size-game-title);
-  font-weight: var(--font-weight-bold);
-}
-
 .game-mode {
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold);
@@ -10,36 +5,31 @@
   text-transform: uppercase;
 }
 
-.section-title {
-  font-size: var(--font-size-section-title);
+.game-prompt {
+  font-size: var(--font-size-game-prompt);
   font-weight: var(--font-weight-bold);
 }
 
-.game-move {
+.move-button {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-3);
-  width: var(--size-game-move-width);
-  min-height: var(--size-game-move-min-height);
+  width: var(--size-move-button-width);
+  min-height: var(--size-move-button-min-height);
   border-radius: var(--border-radius-extra-large);
   font-weight: var(--font-weight-semibold);
 }
 
-.game-move-image {
-  width: var(--size-game-move-image);
-  height: var(--size-game-move-image);
+.move-button-image {
+  width: var(--size-move-button-image);
+  height: var(--size-move-button-image);
   object-fit: contain;
 }
 
-.game-footer {
-  font-size: var(--font-size-small);
-  color: var(--color-text-secondary);
-}
-
 @media (width >= 768px) {
-  .game-move {
+  .move-button {
     flex-direction: column;
   }
 }

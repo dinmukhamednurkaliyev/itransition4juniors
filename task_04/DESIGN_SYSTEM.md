@@ -19,11 +19,21 @@ All style files are in `source/appearance/styles/`.
 - `reset.css`: normalize browser defaults and establish the box model.
 - `tokens.css`: foundation values, semantic roles, and responsive sizing decisions.
 - `base.css`: document-level typography and colors.
-- `layout.css`: page structure, containers, groups, and responsive arrangement.
+- `layout.css`: application shell (including header and footer presentation), containers, groups, and responsive arrangement.
 - `components.css`: reusable controls and their interaction states.
 - `game.css`: game-specific typography, illustrations, and card appearance, including internal layout.
 
-A layout container controls the arrangement of its children. A component controls its own internal presentation. For example, `.game-moves` arranges cards, whereas `.game-move` arranges an image and its label. Do not classify rules solely by individual CSS properties.
+A layout container controls the arrangement of its children. A component controls its own internal presentation. For example, `.move-list` arranges cards, whereas `.move-button` arranges an image and its label. Do not classify rules solely by individual CSS properties.
+
+### Naming Conventions
+
+Use lowercase kebab-case class names that describe the element's responsibility, not its current appearance or HTML tag alone. Use `app-` for the application shell, `game-` for gameplay-specific regions and prompts, and `move-` for move selection controls. Reusable controls keep generic names such as `.button` and `.button-icon-only`.
+
+- Application shell: `.app-header`, `.app-title`, `.app-main`, `.app-footer`.
+- Game area: `.game-arena`, `.game-heading`, `.game-mode`, `.game-prompt`.
+- Move selection: `.move-list`, `.move-button`, `.move-button-image`.
+
+Semantic token names follow the same roles, for example `--font-size-app-title`, `--font-size-game-prompt`, and `--size-move-button-width`. Keep the base control and its specialized class separate: `className="button move-button"`.
 
 ## Foundation Tokens
 
@@ -81,8 +91,8 @@ The current breakpoint is 768 CSS pixels. No additional tablet or desktop breakp
 
 The following reference values assume a root font size of 16px:
 
-- Game title: 16px on mobile, 20px on larger screens.
-- Section title: 24px on mobile, 32px on larger screens.
+- Application title: 16px on mobile, 20px on larger screens.
+- Game prompt: 24px on mobile, 32px on larger screens.
 - Game mode: 12px at every width.
 - Move label: 16px at every width.
 - Footer text: 14px at every width.

@@ -44,4 +44,8 @@
     min-height: 4rem;
     flex-direction: row;
   }
+  .game-move-image {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }

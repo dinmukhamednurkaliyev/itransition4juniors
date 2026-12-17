@@ -1,5 +1,5 @@
 .button {
-  min-height: 2.75rem;
+  min-height: var(--size-button-minimum);
   padding: var(--spacing-2) var(--spacing-3);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-medium);
@@ -23,7 +23,7 @@
 }
 
 .button-icon-only {
-  min-width: 2.75rem;
+  min-width: var(--size-button-minimum);
   padding: var(--spacing-2);
   display: inline-grid;
   place-items: center;

@@ -16,6 +16,7 @@
 .game-content {
   flex: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: var(--spacing-4);
 }
@@ -25,6 +26,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-8);
+  width: 100%;
 }
 
 .game-heading {
@@ -35,7 +37,9 @@
 
 .game-moves {
   display: flex;
-  gap: var(--spacing-6);
+  flex-direction: column;
+  gap: var(--spacing-game-moves);
+  width: 100%;
 }
 
 .game-footer {
@@ -44,14 +48,10 @@
   text-align: center;
 }
 
-@media (width < 768px) {
-  .game-arena {
-    width: 100%;
-  }
-
+@media (width >= 768px) {
   .game-moves {
-    width: 100%;
-    flex-direction: column;
-    gap: var(--spacing-3);
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

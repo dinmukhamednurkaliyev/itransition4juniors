@@ -37,3 +37,11 @@
   font-size: var(--font-size-small);
   color: var(--color-text-secondary);
 }
+
+@media (width < 768px) {
+  .game-move {
+    width: 100%;
+    min-height: 4rem;
+    flex-direction: row;
+  }
+}

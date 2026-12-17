@@ -43,3 +43,15 @@
   border-block-start: 1px solid var(--color-border);
   text-align: center;
 }
+
+@media (width < 768px) {
+  .game-arena {
+    width: 100%;
+  }
+
+  .game-moves {
+    width: 100%;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+}

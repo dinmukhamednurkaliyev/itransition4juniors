@@ -5,31 +5,31 @@
   text-transform: uppercase;
 }
 
-.game-prompt {
-  font-size: var(--font-size-game-prompt);
+.game-title {
+  font-size: var(--font-size-game-title);
   font-weight: var(--font-weight-bold);
 }
 
-.move-button {
+.game-move {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-3);
-  width: var(--size-move-button-width);
-  min-height: var(--size-move-button-min-height);
+  width: var(--size-game-move-width);
+  min-height: var(--size-game-move-min-height);
   border-radius: var(--border-radius-extra-large);
   font-weight: var(--font-weight-semibold);
 }
 
-.move-button-image {
-  width: var(--size-move-button-image);
-  height: var(--size-move-button-image);
+.game-move-image {
+  width: var(--size-game-move-image);
+  height: var(--size-game-move-image);
   object-fit: contain;
 }
 
 @media (width >= 768px) {
-  .move-button {
+  .game-move {
     flex-direction: column;
   }
 }

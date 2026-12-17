@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Settings } from 'lucide-react';
 
 import { images } from './appearance/images/images';
+
 export default function App() {
   const { t: translate } = useTranslation();
 
@@ -19,26 +20,26 @@ export default function App() {
         </button>
       </header>
 
-      <main className="app-main">
-        <section className="game-arena">
+      <main className="app-content">
+        <section className="game">
           <div className="game-heading">
             <p className="game-mode">{translate('game.mode')}</p>
-            <h2 className="game-prompt">{translate('game.chooseMove')}</h2>
+            <h2 className="game-title">{translate('game.chooseMove')}</h2>
           </div>
 
-          <div className="move-list">
-            <button type="button" className="button move-button">
-              <img className="move-button-image" src={images.moves.rock} alt="" />
+          <div className="game-moves">
+            <button type="button" className="button game-move">
+              <img className="game-move-image" src={images.moves.rock} alt="" />
               {translate('moves.rock')}
             </button>
 
-            <button type="button" className="button move-button">
-              <img className="move-button-image" src={images.moves.paper} alt="" />
+            <button type="button" className="button game-move">
+              <img className="game-move-image" src={images.moves.paper} alt="" />
               {translate('moves.paper')}
             </button>
 
-            <button type="button" className="button move-button">
-              <img className="move-button-image" src={images.moves.scissors} alt="" />
+            <button type="button" className="button game-move">
+              <img className="game-move-image" src={images.moves.scissors} alt="" />
               {translate('moves.scissors')}
             </button>
           </div>

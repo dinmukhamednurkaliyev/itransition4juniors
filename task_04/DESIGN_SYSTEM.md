@@ -23,17 +23,23 @@ All style files are in `source/appearance/styles/`.
 - `components.css`: reusable controls and their interaction states.
 - `game.css`: game-specific typography, illustrations, and card appearance, including internal layout.
 
-A layout container controls the arrangement of its children. A component controls its own internal presentation. For example, `.move-list` arranges cards, whereas `.move-button` arranges an image and its label. Do not classify rules solely by individual CSS properties.
+A layout container controls the arrangement of its children. A component controls its own internal presentation. For example, `.game-moves` arranges cards, whereas `.game-move` arranges an image and its label. Do not classify rules solely by individual CSS properties.
 
 ### Naming Conventions
 
-Use lowercase kebab-case class names that describe the element's responsibility, not its current appearance or HTML tag alone. Use `app-` for the application shell, `game-` for gameplay-specific regions and prompts, and `move-` for move selection controls. Reusable controls keep generic names such as `.button` and `.button-icon-only`.
+Use lowercase kebab-case class names that describe functional responsibility rather than visual appearance or the full DOM path. Use `app-` for the application shell and `game-` for game-specific elements, including move selection. Reusable controls keep generic names.
 
-- Application shell: `.app-header`, `.app-title`, `.app-main`, `.app-footer`.
-- Game area: `.game-arena`, `.game-heading`, `.game-mode`, `.game-prompt`.
-- Move selection: `.move-list`, `.move-button`, `.move-button-image`.
+- Application shell: `.app-header`, `.app-title`, `.app-content`, `.app-footer`.
+- Game area: `.game`, `.game-heading`, `.game-mode`, `.game-title`, `.game-moves`, `.game-move`, `.game-move-image`.
+- Common controls: `.button`, `.button-icon-only`.
 
-Semantic token names follow the same roles, for example `--font-size-app-title`, `--font-size-game-prompt`, and `--size-move-button-width`. Keep the base control and its specialized class separate: `className="button move-button"`.
+Semantic token names follow the same roles, for example `--font-size-app-title`, `--font-size-game-title`, and `--size-game-move-width`. Keep the base control and its specialized class separate: `className="button game-move"`.
+
+### Selector Structure
+
+Prefer flat, single-class selectors. The class name provides context without repeating the DOM hierarchy. Avoid ancestor chains, unnecessary specificity, and `!important` overrides. Use CSS nesting only when it makes closely related states or modifiers clearer; nesting is not required.
+
+Keep containers that have a semantic, layout, or functional responsibility. Do not add wrappers solely to make CSS selectors more specific.
 
 ## Foundation Tokens
 
@@ -92,12 +98,12 @@ The current breakpoint is 768 CSS pixels. No additional tablet or desktop breakp
 The following reference values assume a root font size of 16px:
 
 - Application title: 16px on mobile, 20px on larger screens.
-- Game prompt: 24px on mobile, 32px on larger screens.
+- Game title: 24px on mobile, 32px on larger screens.
 - Game mode: 12px at every width.
 - Move label: 16px at every width.
 - Footer text: 14px at every width.
 - Page padding: 16px on each side at every width.
-- Arena gap: 32px at every width.
+- Game area gap: 32px at every width.
 - Heading gap: 8px at every width.
 - Move group gap: 12px on mobile, 24px on larger screens.
 - Move width: available container width on mobile, 152px on larger screens.

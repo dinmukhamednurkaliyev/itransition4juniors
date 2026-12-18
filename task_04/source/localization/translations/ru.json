@@ -10,7 +10,8 @@
     "scissors": "Ножницы"
   },
   "settings": {
-    "title": "Настройки"
+    "title": "Настройки",
+    "close": "Закрыть"
   },
   "footer": {
     "description": "ItransitionTrainee — Задание 04"

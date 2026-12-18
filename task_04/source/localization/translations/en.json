@@ -10,7 +10,8 @@
     "scissors": "Scissors"
   },
   "settings": {
-    "title": "Settings"
+    "title": "Settings",
+    "close": "Close"
   },
   "footer": {
     "description": "ItransitionTrainee — Task 04"

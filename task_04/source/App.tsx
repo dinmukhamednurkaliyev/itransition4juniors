@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Settings, X } from 'lucide-react';
+import { ImagePlus, Settings, Trash2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { images } from './appearance/images/images';
@@ -146,7 +146,7 @@ export default function App() {
 
         <div>
           {draftMoves.map((move, index) => (
-            <div key={move.id}>
+            <div key={move.id} className="settings-move">
               <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
 
               <label>
@@ -158,23 +158,32 @@ export default function App() {
                 />
               </label>
 
-              <label>
-                {translate('settings.moveImage')}
+              <input
+                id={`move-image-${move.id}`}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
 
-                <input
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={(event) => {
-                    const file = event.currentTarget.files?.[0];
+                  if (file) {
+                    uploadMoveImage(move.id, file);
+                  }
 
-                    if (file) {
-                      uploadMoveImage(move.id, file);
-                    }
+                  event.currentTarget.value = '';
+                }}
+              />
 
-                    event.currentTarget.value = '';
-                  }}
-                />
-              </label>
+              <button
+                type="button"
+                className="button button-icon-only"
+                aria-label={translate('settings.moveImage')}
+                onClick={() => {
+                  document.getElementById(`move-image-${move.id}`)?.click();
+                }}
+              >
+                <ImagePlus aria-hidden="true" />
+              </button>
 
               <button
                 type="button"
@@ -187,11 +196,12 @@ export default function App() {
 
               <button
                 type="button"
-                className="button"
+                className="button button-icon-only"
+                aria-label={translate('settings.removeMove')}
                 disabled={draftMoves.length <= 3}
                 onClick={() => removeMove(move.id)}
               >
-                {translate('settings.removeMove')}
+                <Trash2 aria-hidden="true" />
               </button>
             </div>
           ))}

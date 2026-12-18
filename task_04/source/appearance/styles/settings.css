@@ -34,8 +34,19 @@
 
 .settings-move-name {
   flex-grow: 1;
+  padding: var(--spacing-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-medium);
 }
 
 .settings-content {
+  display: grid;
+  gap: var(--spacing-3);
   padding: var(--spacing-4);
+}
+
+.settings-move-image {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
 }

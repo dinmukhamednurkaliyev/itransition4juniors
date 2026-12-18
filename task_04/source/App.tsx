@@ -117,6 +117,7 @@ export default function App() {
             {moves.map((move) => (
               <button key={move.id} type="button" className="button game-move">
                 <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
+
                 {move.name}
               </button>
             ))}
@@ -144,10 +145,14 @@ export default function App() {
           </button>
         </header>
 
-        <div className='settings-content'>
+        <div className="settings-content">
           {draftMoves.map((move, index) => (
             <div key={move.id} className="settings-move">
-              <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
+              <img
+                className="settings-move-image"
+                src={move.image ?? images.moves.unknown}
+                alt=""
+              />
 
               <input
                 type="text"

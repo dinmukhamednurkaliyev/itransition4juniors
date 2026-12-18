@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ImagePlus, Settings, Trash2, X } from 'lucide-react';
+import { ImagePlus, ImageOff, Settings, Trash2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { images } from './appearance/images/images';
@@ -187,11 +187,12 @@ export default function App() {
 
               <button
                 type="button"
-                className="button"
+                className="button button-icon-only"
+                aria-label={translate('settings.removeImage')}
                 disabled={move.image === null}
                 onClick={() => updateMoveImage(move.id, null)}
               >
-                {translate('settings.removeImage')}
+                <ImageOff aria-hidden="true" />
               </button>
 
               <button

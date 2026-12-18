@@ -8,10 +8,35 @@ import { defaultMoves, generateMoveName } from './game/types';
 export default function App() {
   const { t: translate } = useTranslation();
   const settingsDialog = useRef<HTMLDialogElement>(null);
+
   const [moves, setMoves] = useState(defaultMoves);
+  const [draftMoves, setDraftMoves] = useState(moves);
+
+  const isConfigurationValid =
+    draftMoves.length >= 3 &&
+    draftMoves.length % 2 !== 0 &&
+    draftMoves.every((move) => move.name.trim() !== '');
+
+  function openSettings() {
+    setDraftMoves(moves);
+    settingsDialog.current?.showModal();
+  }
+
+  function closeSettings() {
+    settingsDialog.current?.close();
+  }
+
+  function applySettings() {
+    if (!isConfigurationValid) {
+      return;
+    }
+
+    setMoves(draftMoves);
+    closeSettings();
+  }
 
   function renameMove(moveId: string, name: string) {
-    setMoves((currentMoves) =>
+    setDraftMoves((currentMoves) =>
       currentMoves.map((move) => {
         if (move.id === moveId) {
           return { ...move, name };
@@ -29,11 +54,11 @@ export default function App() {
       image: null,
     };
 
-    setMoves((currentMoves) => [...currentMoves, newMove]);
+    setDraftMoves((currentMoves) => [...currentMoves, newMove]);
   }
 
   function removeMove(moveId: string) {
-    setMoves((currentMoves) => {
+    setDraftMoves((currentMoves) => {
       if (currentMoves.length <= 3) {
         return currentMoves;
       }
@@ -51,7 +76,7 @@ export default function App() {
           type="button"
           className="button button-icon-only"
           aria-label={translate('settings.title')}
-          onClick={() => settingsDialog.current?.showModal()}
+          onClick={openSettings}
         >
           <Settings aria-hidden="true" />
         </button>
@@ -67,7 +92,11 @@ export default function App() {
           <div className="game-moves">
             {moves.map((move) => (
               <button key={move.id} type="button" className="button game-move">
-                <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
+                <img
+                  className="game-move-image"
+                  src={move.image ?? images.moves.unknown}
+                  alt=""
+                />
                 {move.name}
               </button>
             ))}
@@ -83,7 +112,7 @@ export default function App() {
         <h2 id="settings-title">{translate('settings.title')}</h2>
 
         <div>
-          {moves.map((move, index) => (
+          {draftMoves.map((move, index) => (
             <div key={move.id}>
               <label>
                 {translate('settings.moveName')} {index + 1}
@@ -97,7 +126,7 @@ export default function App() {
               <button
                 type="button"
                 className="button"
-                disabled={moves.length <= 3}
+                disabled={draftMoves.length <= 3}
                 onClick={() => removeMove(move.id)}
               >
                 {translate('settings.removeMove')}
@@ -110,9 +139,20 @@ export default function App() {
           </button>
         </div>
 
-        <button type="button" className="button" onClick={() => settingsDialog.current?.close()}>
-          {translate('settings.close')}
-        </button>
+        <div>
+          <button type="button" className="button" onClick={closeSettings}>
+            {translate('settings.cancel')}
+          </button>
+
+          <button
+            type="button"
+            className="button"
+            disabled={!isConfigurationValid}
+            onClick={applySettings}
+          >
+            {translate('settings.apply')}
+          </button>
+        </div>
       </dialog>
     </>
   );

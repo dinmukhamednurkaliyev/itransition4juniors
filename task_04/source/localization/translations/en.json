@@ -11,10 +11,11 @@
   },
   "settings": {
     "title": "Settings",
-    "close": "Close",
-    "moveName": "Название хода",
+    "moveName": "Move name",
     "addMove": "Add move",
-    "removeMove": "Remove move"
+    "removeMove": "Remove move",
+    "cancel": "Cancel",
+    "apply": "Apply"
   },
   "footer": {
     "description": "ItransitionTrainee — Task 04"

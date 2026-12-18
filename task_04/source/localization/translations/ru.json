@@ -11,10 +11,11 @@
   },
   "settings": {
     "title": "Настройки",
-    "close": "Закрыть",
     "moveName": "Название хода",
     "addMove": "Добавить ход",
-    "removeMove": "Удалить ход"
+    "removeMove": "Удалить ход",
+    "cancel": "Отмена",
+    "apply": "Применить"
   },
   "footer": {
     "description": "ItransitionTrainee — Задание 04"

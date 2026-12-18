@@ -30,6 +30,9 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
+  padding: var(--spacing-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-large);
 }
 
 .settings-move-name {
@@ -49,4 +52,12 @@
   width: 2rem;
   height: 2rem;
   object-fit: contain;
+}
+
+.settings-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  border-block-start: 1px solid var(--color-border);
 }

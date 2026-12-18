@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ImagePlus, ImageOff, Settings, Trash2, X } from 'lucide-react';
+import { ImagePlus, ImageOff, Plus, Settings, Trash2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { images } from './appearance/images/images';
@@ -211,25 +211,26 @@ export default function App() {
             </div>
           ))}
 
-          <button type="button" className="button" onClick={addMove}>
+          <button type="button" className="button button-primary" onClick={addMove}>
+            <Plus aria-hidden="true" />
             {translate('settings.addMove')}
           </button>
         </div>
 
-        <div>
+        <footer className="settings-footer">
           <button type="button" className="button" onClick={closeSettings}>
             {translate('settings.cancel')}
           </button>
 
           <button
             type="button"
-            className="button"
+            className="button button-primary"
             disabled={!isConfigurationValid}
             onClick={applySettings}
           >
             {translate('settings.apply')}
           </button>
-        </div>
+        </footer>
       </dialog>
     </>
   );

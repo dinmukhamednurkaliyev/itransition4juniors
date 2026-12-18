@@ -36,6 +36,7 @@
 
 .settings-move-name {
   flex-grow: 1;
+  min-width: 0;
   padding: var(--spacing-2);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-medium);
@@ -43,6 +44,7 @@
 
 .settings-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-3);
   padding: var(--spacing-4);
 }

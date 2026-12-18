@@ -149,14 +149,12 @@ export default function App() {
             <div key={move.id} className="settings-move">
               <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
 
-              <label>
-                {translate('settings.moveName')} {index + 1}
-                <input
-                  type="text"
-                  value={move.name}
-                  onChange={(event) => renameMove(move.id, event.target.value)}
-                />
-              </label>
+              <input
+                type="text"
+                aria-label={`${translate('settings.moveName')} ${index + 1}`}
+                value={move.name}
+                onChange={(event) => renameMove(move.id, event.target.value)}
+              />
 
               <input
                 id={`move-image-${move.id}`}

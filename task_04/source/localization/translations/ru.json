@@ -15,7 +15,9 @@
     "addMove": "Добавить ход",
     "removeMove": "Удалить ход",
     "cancel": "Отмена",
-    "apply": "Применить"
+    "apply": "Применить",
+    "moveImage": "Изображение хода",
+    "removeImage": "Удалить изображение"
   },
   "footer": {
     "description": "ItransitionTrainee — Задание 04"

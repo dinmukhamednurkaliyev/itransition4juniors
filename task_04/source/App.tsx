@@ -35,16 +35,40 @@ export default function App() {
     closeSettings();
   }
 
-  function renameMove(moveId: string, name: string) {
+  function renameMove(moveId: string, newName: string) {
     setDraftMoves((currentMoves) =>
       currentMoves.map((move) => {
         if (move.id === moveId) {
-          return { ...move, name };
+          return { ...move, name: newName };
         }
 
         return move;
       }),
     );
+  }
+
+  function updateMoveImage(moveId: string, newImage: string | null) {
+    setDraftMoves((currentMoves) =>
+      currentMoves.map((move) => {
+        if (move.id === moveId) {
+          return { ...move, image: newImage };
+        }
+
+        return move;
+      }),
+    );
+  }
+
+  function uploadMoveImage(moveId: string, file: File) {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        updateMoveImage(moveId, reader.result);
+      }
+    };
+
+    reader.readAsDataURL(file);
   }
 
   function addMove() {
@@ -92,11 +116,7 @@ export default function App() {
           <div className="game-moves">
             {moves.map((move) => (
               <button key={move.id} type="button" className="button game-move">
-                <img
-                  className="game-move-image"
-                  src={move.image ?? images.moves.unknown}
-                  alt=""
-                />
+                <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
                 {move.name}
               </button>
             ))}
@@ -114,6 +134,8 @@ export default function App() {
         <div>
           {draftMoves.map((move, index) => (
             <div key={move.id}>
+              <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
+
               <label>
                 {translate('settings.moveName')} {index + 1}
                 <input
@@ -122,6 +144,33 @@ export default function App() {
                   onChange={(event) => renameMove(move.id, event.target.value)}
                 />
               </label>
+
+              <label>
+                {translate('settings.moveImage')}
+
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={(event) => {
+                    const file = event.currentTarget.files?.[0];
+
+                    if (file) {
+                      uploadMoveImage(move.id, file);
+                    }
+
+                    event.currentTarget.value = '';
+                  }}
+                />
+              </label>
+
+              <button
+                type="button"
+                className="button"
+                disabled={move.image === null}
+                onClick={() => updateMoveImage(move.id, null)}
+              >
+                {translate('settings.removeImage')}
+              </button>
 
               <button
                 type="button"

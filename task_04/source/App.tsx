@@ -3,7 +3,7 @@ import { Settings } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { images } from './appearance/images/images';
-import { defaultMoves } from './game/types';
+import { defaultMoves, generateMoveName } from './game/types';
 
 export default function App() {
   const { t: translate } = useTranslation();
@@ -21,6 +21,27 @@ export default function App() {
       }),
     );
   }
+
+  function addMove() {
+    const newMove = {
+      id: crypto.randomUUID(),
+      name: generateMoveName(),
+      image: null,
+    };
+
+    setMoves((currentMoves) => [...currentMoves, newMove]);
+  }
+
+  function removeMove(moveId: string) {
+    setMoves((currentMoves) => {
+      if (currentMoves.length <= 3) {
+        return currentMoves;
+      }
+
+      return currentMoves.filter((move) => move.id !== moveId);
+    });
+  }
+
   return (
     <>
       <header className="app-header">
@@ -63,15 +84,30 @@ export default function App() {
 
         <div>
           {moves.map((move, index) => (
-            <label key={move.id}>
-              {translate('settings.moveName')} {index + 1}
-              <input
-                type="text"
-                value={move.name}
-                onChange={(event) => renameMove(move.id, event.target.value)}
-              />
-            </label>
+            <div key={move.id}>
+              <label>
+                {translate('settings.moveName')} {index + 1}
+                <input
+                  type="text"
+                  value={move.name}
+                  onChange={(event) => renameMove(move.id, event.target.value)}
+                />
+              </label>
+
+              <button
+                type="button"
+                className="button"
+                disabled={moves.length <= 3}
+                onClick={() => removeMove(move.id)}
+              >
+                {translate('settings.removeMove')}
+              </button>
+            </div>
           ))}
+
+          <button type="button" className="button" onClick={addMove}>
+            {translate('settings.addMove')}
+          </button>
         </div>
 
         <button type="button" className="button" onClick={() => settingsDialog.current?.close()}>

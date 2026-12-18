@@ -12,7 +12,9 @@
   "settings": {
     "title": "Настройки",
     "close": "Закрыть",
-    "moveName": "Название хода"
+    "moveName": "Название хода",
+    "addMove": "Добавить ход",
+    "removeMove": "Удалить ход"
   },
   "footer": {
     "description": "ItransitionTrainee — Задание 04"

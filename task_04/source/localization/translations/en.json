@@ -12,7 +12,9 @@
   "settings": {
     "title": "Settings",
     "close": "Close",
-    "moveName": "Название хода"
+    "moveName": "Название хода",
+    "addMove": "Add move",
+    "removeMove": "Remove move"
   },
   "footer": {
     "description": "ItransitionTrainee — Task 04"

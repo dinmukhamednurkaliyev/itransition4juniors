@@ -2,8 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Settings } from 'lucide-react';
 
 import { images } from './appearance/images/images';
-
-const moves = ['rock', 'paper', 'scissors'] as const;
+import { defaultMoves } from './game/moves';
 
 export default function App() {
   const { t: translate } = useTranslation();
@@ -30,18 +29,10 @@ export default function App() {
           </div>
 
           <div className="game-moves">
-            {moves.map((move) => (
-              <button
-                key={move}
-                type="button"
-                className="button game-move"
-              >
-                <img
-                  className="game-move-image"
-                  src={images.moves[move]}
-                  alt=""
-                />
-                {translate(`moves.${move}`)}
+            {defaultMoves.map((move) => (
+              <button key={move.id} type="button" className="button game-move">
+                <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
+                {move.name}
               </button>
             ))}
           </div>

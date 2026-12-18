@@ -1,5 +1,7 @@
 import { images } from '../appearance/images/images';
 
+export type RoundResult = 'win' | 'lose' | 'draw';
+
 export type GameMove = {
   id: string;
   name: string;

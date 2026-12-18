@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Settings } from 'lucide-react';
 
 import { images } from './appearance/images/images';
-import { defaultMoves } from './game/moves';
+import { defaultMoves } from './game/types';
 
 export default function App() {
   const { t: translate } = useTranslation();

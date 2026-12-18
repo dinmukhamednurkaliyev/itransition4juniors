@@ -17,7 +17,8 @@
     "cancel": "Отмена",
     "apply": "Применить",
     "moveImage": "Изображение хода",
-    "removeImage": "Удалить изображение"
+    "removeImage": "Удалить изображение",
+    "close": "Закрыть настройки"
   },
   "footer": {
     "description": "ItransitionTrainee — Задание 04"

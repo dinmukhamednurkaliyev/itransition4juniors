@@ -17,7 +17,8 @@
     "cancel": "Cancel",
     "apply": "Apply",
     "moveImage": "Move image",
-    "removeImage": "Remove image"
+    "removeImage": "Remove image",
+    "close": "Close settings"
   },
   "footer": {
     "description": "ItransitionTrainee — Task 04"

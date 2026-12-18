@@ -1,7 +1,7 @@
 .settings-dialog {
   width: calc(100% - var(--spacing-8));
   max-width: 40rem;
-  padding: var(--spacing-6);
+  padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-extra-large);
   background-color: var(--color-background);
@@ -10,4 +10,18 @@
 
 .settings-dialog::backdrop {
   background-color: rgb(0 0 0 / 40%);
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.settings-title {
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-bold);
 }

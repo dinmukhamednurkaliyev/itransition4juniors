@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Settings } from 'lucide-react';
+import { Settings, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { images } from './appearance/images/images';
@@ -128,8 +128,21 @@ export default function App() {
         <p>{translate('footer.description')}</p>
       </footer>
 
-      <dialog ref={settingsDialog} className='settings-dialog' aria-labelledby="settings-title">
-        <h2 id="settings-title">{translate('settings.title')}</h2>
+      <dialog ref={settingsDialog} className="settings-dialog" aria-labelledby="settings-title">
+        <header className="settings-header">
+          <h2 id="settings-title" className="settings-title">
+            {translate('settings.title')}
+          </h2>
+
+          <button
+            type="button"
+            className="button button-icon-only"
+            aria-label={translate('settings.close')}
+            onClick={closeSettings}
+          >
+            <X aria-hidden="true" />
+          </button>
+        </header>
 
         <div>
           {draftMoves.map((move, index) => (

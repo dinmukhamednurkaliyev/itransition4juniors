@@ -29,3 +29,7 @@
 .settings-move {
   display: flex;
 }
+
+.settings-move-name {
+  flex-grow: 1;
+}

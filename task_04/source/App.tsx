@@ -151,6 +151,7 @@ export default function App() {
 
               <input
                 type="text"
+                className="settings-move-name"
                 aria-label={`${translate('settings.moveName')} ${index + 1}`}
                 value={move.name}
                 onChange={(event) => renameMove(move.id, event.target.value)}

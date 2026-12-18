@@ -28,6 +28,7 @@
 
 .settings-move {
   display: flex;
+  align-items: center;
 }
 
 .settings-move-name {

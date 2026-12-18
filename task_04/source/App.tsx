@@ -144,7 +144,7 @@ export default function App() {
           </button>
         </header>
 
-        <div>
+        <div className='settings-content'>
           {draftMoves.map((move, index) => (
             <div key={move.id} className="settings-move">
               <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />

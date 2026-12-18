@@ -34,3 +34,7 @@
 .settings-move-name {
   flex-grow: 1;
 }
+
+.settings-content {
+  padding: var(--spacing-4);
+}

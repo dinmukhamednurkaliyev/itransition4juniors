@@ -128,7 +128,7 @@ export default function App() {
         <p>{translate('footer.description')}</p>
       </footer>
 
-      <dialog ref={settingsDialog} aria-labelledby="settings-title">
+      <dialog ref={settingsDialog} className='settings-dialog' aria-labelledby="settings-title">
         <h2 id="settings-title">{translate('settings.title')}</h2>
 
         <div>

@@ -11,7 +11,8 @@
   },
   "settings": {
     "title": "Settings",
-    "close": "Close"
+    "close": "Close",
+    "moveName": "Название хода"
   },
   "footer": {
     "description": "ItransitionTrainee — Task 04"

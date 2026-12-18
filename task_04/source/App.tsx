@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Settings } from 'lucide-react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import { images } from './appearance/images/images';
 import { defaultMoves } from './game/types';
@@ -8,7 +8,19 @@ import { defaultMoves } from './game/types';
 export default function App() {
   const { t: translate } = useTranslation();
   const settingsDialog = useRef<HTMLDialogElement>(null);
+  const [moves, setMoves] = useState(defaultMoves);
 
+  function renameMove(moveId: string, name: string) {
+    setMoves((currentMoves) =>
+      currentMoves.map((move) => {
+        if (move.id === moveId) {
+          return { ...move, name };
+        }
+
+        return move;
+      }),
+    );
+  }
   return (
     <>
       <header className="app-header">
@@ -32,7 +44,7 @@ export default function App() {
           </div>
 
           <div className="game-moves">
-            {defaultMoves.map((move) => (
+            {moves.map((move) => (
               <button key={move.id} type="button" className="button game-move">
                 <img className="game-move-image" src={move.image ?? images.moves.unknown} alt="" />
                 {move.name}
@@ -48,6 +60,19 @@ export default function App() {
 
       <dialog ref={settingsDialog} aria-labelledby="settings-title">
         <h2 id="settings-title">{translate('settings.title')}</h2>
+
+        <div>
+          {moves.map((move, index) => (
+            <label key={move.id}>
+              {translate('settings.moveName')} {index + 1}
+              <input
+                type="text"
+                value={move.name}
+                onChange={(event) => renameMove(move.id, event.target.value)}
+              />
+            </label>
+          ))}
+        </div>
 
         <button type="button" className="button" onClick={() => settingsDialog.current?.close()}>
           {translate('settings.close')}

@@ -11,7 +11,8 @@
   },
   "settings": {
     "title": "Настройки",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "moveName": "Название хода"
   },
   "footer": {
     "description": "ItransitionTrainee — Задание 04"

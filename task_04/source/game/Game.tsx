@@ -43,21 +43,32 @@ export function Game({ moves }: GameProperties) {
       <div className={styles.heading}>
         <p className={styles.mode}>{translate('game.mode')}</p>
 
-        <h2 className={styles.title} data-result={round?.result} aria-live="polite">
-          {round === null ? translate('game.chooseMove') : translate(`game.result.${round.result}`)}
+        <h2
+          className={styles.title}
+          data-result={round?.result}
+          aria-live="polite"
+        >
+          {round === null
+            ? translate('game.chooseMove')
+            : translate(`game.result.${round.result}`)}
         </h2>
       </div>
 
       {round === null ? (
         <div className={styles.moves}>
           {moves.map((move) => (
-            <MoveCard key={move.id} move={move} onSelect={playRound} />
+            <MoveCard
+              key={move.id}
+              move={move}
+              onSelect={playRound}
+            />
           ))}
         </div>
       ) : (
         <RoundOutcome
           playerMove={round.playerMove}
           computerMove={round.computerMove}
+          result={round.result}
           onPlayAgain={startNextRound}
         />
       )}

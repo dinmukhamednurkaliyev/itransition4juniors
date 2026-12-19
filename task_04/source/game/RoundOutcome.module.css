@@ -28,6 +28,11 @@
     text-align: center;
   }
 
+  .card[data-result='win'] {
+    border-color: var(--color-success);
+    background-color: var(--color-success-surface);
+  }
+
   .label {
     font-size: var(--font-size-small);
     color: var(--color-text-secondary);
@@ -44,9 +49,44 @@
     overflow-wrap: anywhere;
   }
 
+  .status {
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+  }
+
+  .card[data-result='win'] .status {
+    color: var(--color-success);
+  }
+
+  .card[data-result='lose'] .status {
+    color: var(--color-danger);
+  }
+
   .versus {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-1);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-bold);
+    color: var(--color-text-secondary);
+  }
+
+  .explanation {
+    display: grid;
+    gap: var(--spacing-1);
+    text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .explanationTitle {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .explanationDescription {
+    font-size: var(--font-size-small);
     color: var(--color-text-secondary);
   }
 

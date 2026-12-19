@@ -79,6 +79,10 @@
   --color-primary: #7c3aed;
   --color-primary-hover: #6d28d9;
   --color-primary-surface: #ece6fc;
+
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-danger-surface: #fef2f2;
 }
 
 @media (width >= 768px) {

@@ -164,7 +164,7 @@ export default function App() {
                   {hasCustomImage && (
                     <button
                       type="button"
-                      className="button button-icon-only settings-move-image-remove"
+                      className="button button-icon-only settings-move-image-remove  button-danger settings-move-image-remove"
                       aria-label={`${translate('settings.removeImage')}: ${move.name}`}
                       onClick={() => updateMoveImage(move.id, defaultImage)}
                     >
@@ -210,7 +210,7 @@ export default function App() {
 
                 <button
                   type="button"
-                  className="button button-icon-only"
+                  className="button button-icon-only button-danger"
                   aria-label={translate('settings.removeMove')}
                   disabled={draftMoves.length <= 3}
                   onClick={() => removeMove(move.id)}

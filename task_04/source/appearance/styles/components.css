@@ -45,3 +45,19 @@
   border-color: var(--color-primary-hover);
   background-color: var(--color-primary-hover);
 }
+
+.button-danger {
+  color: var(--color-danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  color: var(--color-danger-hover);
+  background-color: var(--color-danger-surface);
+}
+
+.button-danger:disabled {
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  opacity: 0.5;
+  cursor: not-allowed;
+}

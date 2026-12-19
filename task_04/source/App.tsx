@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ImagePlus, ImageOff, Plus, Settings, Trash2, X } from 'lucide-react';
+import { ImagePlus, Plus, Settings, Trash2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { images } from './appearance/images/images';
@@ -146,70 +146,80 @@ export default function App() {
         </header>
 
         <div className="settings-content">
-          {draftMoves.map((move, index) => (
-            <div key={move.id} className="settings-move">
-              <img
-                className="settings-move-image"
-                src={move.image ?? images.moves.unknown}
-                alt=""
-              />
+          {draftMoves.map((move, index) => {
+            const defaultImage =
+              defaultMoves.find((defaultMove) => defaultMove.id === move.id)?.image ?? null;
 
-              <input
-                type="text"
-                className="settings-move-name"
-                aria-label={`${translate('settings.moveName')} ${index + 1}`}
-                value={move.name}
-                onChange={(event) => renameMove(move.id, event.target.value)}
-              />
+            const hasCustomImage = move.image !== null && move.image !== defaultImage;
 
-              <input
-                id={`move-image-${move.id}`}
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                hidden
-                onChange={(event) => {
-                  const file = event.currentTarget.files?.[0];
+            return (
+              <div key={move.id} className="settings-move">
+                <div className="settings-move-preview">
+                  <img
+                    className="settings-move-image"
+                    src={move.image ?? images.moves.unknown}
+                    alt=""
+                  />
 
-                  if (file) {
-                    uploadMoveImage(move.id, file);
-                  }
+                  {hasCustomImage && (
+                    <button
+                      type="button"
+                      className="button button-icon-only settings-move-image-remove"
+                      aria-label={`${translate('settings.removeImage')}: ${move.name}`}
+                      onClick={() => updateMoveImage(move.id, defaultImage)}
+                    >
+                      <X size={12} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
 
-                  event.currentTarget.value = '';
-                }}
-              />
+                <input
+                  type="text"
+                  className="settings-move-name"
+                  aria-label={`${translate('settings.moveName')} ${index + 1}`}
+                  value={move.name}
+                  onChange={(event) => renameMove(move.id, event.target.value)}
+                />
 
-              <button
-                type="button"
-                className="button button-icon-only"
-                aria-label={translate('settings.moveImage')}
-                onClick={() => {
-                  document.getElementById(`move-image-${move.id}`)?.click();
-                }}
-              >
-                <ImagePlus aria-hidden="true" />
-              </button>
+                <input
+                  id={`move-image-${move.id}`}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+                  onChange={(event) => {
+                    const file = event.currentTarget.files?.[0];
 
-              <button
-                type="button"
-                className="button button-icon-only"
-                aria-label={translate('settings.removeImage')}
-                disabled={move.image === null}
-                onClick={() => updateMoveImage(move.id, null)}
-              >
-                <ImageOff aria-hidden="true" />
-              </button>
+                    if (file) {
+                      uploadMoveImage(move.id, file);
+                    }
 
-              <button
-                type="button"
-                className="button button-icon-only"
-                aria-label={translate('settings.removeMove')}
-                disabled={draftMoves.length <= 3}
-                onClick={() => removeMove(move.id)}
-              >
-                <Trash2 aria-hidden="true" />
-              </button>
-            </div>
-          ))}
+                    event.currentTarget.value = '';
+                  }}
+                />
+
+                <button
+                  type="button"
+                  className="button button-icon-only"
+                  aria-label={translate('settings.moveImage')}
+                  onClick={() => {
+                    document.getElementById(`move-image-${move.id}`)?.click();
+                  }}
+                >
+                  <ImagePlus aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  className="button button-icon-only"
+                  aria-label={translate('settings.removeMove')}
+                  disabled={draftMoves.length <= 3}
+                  onClick={() => removeMove(move.id)}
+                >
+                  <Trash2 aria-hidden="true" />
+                </button>
+              </div>
+            );
+          })}
 
           <button type="button" className="button button-primary" onClick={addMove}>
             <Plus aria-hidden="true" />

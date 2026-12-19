@@ -1,0 +1,66 @@
+@layer features {
+  .game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-8);
+    width: 100%;
+  }
+
+  .heading {
+    display: grid;
+    gap: var(--spacing-2);
+    text-align: center;
+  }
+
+  .moves {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-game-moves);
+    width: 100%;
+  }
+
+  @media (width >= 768px) {
+    .moves {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  .mode {
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-size: var(--font-size-game-title);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .move {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-3);
+    width: var(--size-game-move-width);
+    min-height: var(--size-game-move-min-height);
+    border-radius: var(--border-radius-extra-large);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .image {
+    width: var(--size-game-move-image);
+    height: var(--size-game-move-image);
+    object-fit: contain;
+  }
+
+  @media (width >= 768px) {
+    .move {
+      flex-direction: column;
+    }
+  }
+}

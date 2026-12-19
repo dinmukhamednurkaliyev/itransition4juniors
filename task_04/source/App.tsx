@@ -5,7 +5,8 @@ import { useRef, useState } from 'react';
 import { images } from './appearance/images/images';
 import { defaultMoves, generateMoveName } from './game/types';
 import appStyles from './App.module.css';
-import buttonStyles from './appearance/components/Button.module.css';
+import { Button } from './appearance/components/Button';
+import { IconButton } from './appearance/components/IconButton';
 import gameStyles from './game/Game.module.css';
 import settingsStyles from './settings/SettingsDialog.module.css';
 
@@ -100,14 +101,11 @@ export default function App() {
       <header className={appStyles.header}>
         <h1 className={appStyles.title}>{translate('game.title')}</h1>
 
-        <button
-          type="button"
-          className={`${buttonStyles.button} ${buttonStyles.iconOnly}`}
-          aria-label={translate('settings.title')}
+        <IconButton
+          icon={Settings}
+          label={translate('settings.title')}
           onClick={openSettings}
-        >
-          <Settings aria-hidden="true" />
-        </button>
+        />
       </header>
 
       <main className={appStyles.content}>
@@ -119,11 +117,11 @@ export default function App() {
 
           <div className={gameStyles.moves}>
             {moves.map((move) => (
-              <button key={move.id} type="button" className={`${buttonStyles.button} ${gameStyles.move}`}>
+              <Button key={move.id} className={gameStyles.move}>
                 <img className={gameStyles.image} src={move.image ?? images.moves.unknown} alt="" />
 
                 {move.name}
-              </button>
+              </Button>
             ))}
           </div>
         </section>
@@ -139,14 +137,11 @@ export default function App() {
             {translate('settings.title')}
           </h2>
 
-          <button
-            type="button"
-            className={`${buttonStyles.button} ${buttonStyles.iconOnly}`}
-            aria-label={translate('settings.close')}
+          <IconButton
+            icon={X}
+            label={translate('settings.close')}
             onClick={closeSettings}
-          >
-            <X aria-hidden="true" />
-          </button>
+          />
         </header>
 
         <div className={settingsStyles.content}>
@@ -177,14 +172,14 @@ export default function App() {
                     />
 
                     {hasCustomImage && (
-                      <button
-                        type="button"
-                        className={`${buttonStyles.button} ${buttonStyles.iconOnly} ${settingsStyles.removeImage} ${buttonStyles.danger}`}
-                        aria-label={`${translate('settings.removeImage')}: ${move.name}`}
+                      <IconButton
+                        icon={X}
+                        label={`${translate('settings.removeImage')}: ${move.name}`}
+                        tone="danger"
+                        size="compact"
+                        className={settingsStyles.removeImage}
                         onClick={() => updateMoveImage(move.id, defaultImage)}
-                      >
-                        <X size={12} aria-hidden="true" />
-                      </button>
+                      />
                     )}
                   </div>
 
@@ -212,50 +207,44 @@ export default function App() {
                     }}
                   />
 
-                  <button
-                    type="button"
-                    className={`${buttonStyles.button} ${buttonStyles.iconOnly}`}
-                    aria-label={translate('settings.moveImage')}
+                  <IconButton
+                    icon={ImagePlus}
+                    label={translate('settings.moveImage')}
                     onClick={() => {
                       document.getElementById(`move-image-${move.id}`)?.click();
                     }}
-                  >
-                    <ImagePlus aria-hidden="true" />
-                  </button>
+                  />
 
-                  <button
-                    type="button"
-                    className={`${buttonStyles.button} ${buttonStyles.iconOnly} ${buttonStyles.danger}`}
-                    aria-label={translate('settings.removeMove')}
+                  <IconButton
+                    icon={Trash2}
+                    label={translate('settings.removeMove')}
+                    tone="danger"
                     disabled={draftMoves.length <= 3}
                     onClick={() => removeMove(move.id)}
-                  >
-                    <Trash2 aria-hidden="true" />
-                  </button>
+                  />
                 </div>
               );
             })}
 
-            <button type="button" className={`${buttonStyles.button} ${buttonStyles.primary}`} onClick={addMove}>
+            <Button variant="primary" onClick={addMove}>
               <Plus aria-hidden="true" />
               {translate('settings.addMove')}
-            </button>
+            </Button>
           </section>
         </div>
 
         <footer className={settingsStyles.footer}>
-          <button type="button" className={buttonStyles.button} onClick={closeSettings}>
+          <Button onClick={closeSettings}>
             {translate('settings.cancel')}
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className={`${buttonStyles.button} ${buttonStyles.primary}`}
+          <Button
+            variant="primary"
             disabled={!isConfigurationValid}
             onClick={applySettings}
           >
             {translate('settings.apply')}
-          </button>
+          </Button>
         </footer>
       </dialog>
     </>

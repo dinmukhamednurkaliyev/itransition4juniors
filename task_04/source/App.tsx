@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { IconButton } from './appearance/components/IconButton';
 import { Game } from './game/Game';
 import { defaultMoves } from './game/types';
+import type { GameMove } from './game/types';
 import { SettingsDialog } from './settings/SettingsDialog';
 import styles from './App.module.css';
 
@@ -12,6 +13,12 @@ export default function App() {
   const { t: translate } = useTranslation();
   const [moves, setMoves] = useState(defaultMoves);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [configurationVersion, setConfigurationVersion] = useState(0);
+
+  function applySettings(newMoves: GameMove[]) {
+    setMoves(newMoves);
+    setConfigurationVersion((currentVersion) => currentVersion + 1);
+  }
 
   return (
     <>
@@ -26,7 +33,7 @@ export default function App() {
       </header>
 
       <main className={styles.content}>
-        <Game moves={moves} />
+        <Game key={configurationVersion} moves={moves} />
       </main>
 
       <footer className={styles.footer}>
@@ -36,7 +43,7 @@ export default function App() {
       {isSettingsOpen && (
         <SettingsDialog
           moves={moves}
-          onApply={setMoves}
+          onApply={applySettings}
           onClose={() => setIsSettingsOpen(false)}
         />
       )}

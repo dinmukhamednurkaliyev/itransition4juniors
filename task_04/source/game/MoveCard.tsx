@@ -5,11 +5,12 @@ import styles from './MoveCard.module.css';
 
 type MoveCardProperties = {
   move: GameMove;
+  onSelect: (move: GameMove) => void;
 };
 
-export function MoveCard({ move }: MoveCardProperties) {
+export function MoveCard({ move, onSelect }: MoveCardProperties) {
   return (
-    <Button className={styles.card}>
+    <Button className={styles.card} onClick={() => onSelect(move)}>
       <img className={styles.image} src={move.image ?? images.moves.unknown} alt="" />
 
       {move.name}

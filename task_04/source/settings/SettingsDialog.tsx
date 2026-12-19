@@ -115,11 +115,7 @@ export function SettingsDialog({ moves, onApply, onClose }: SettingsDialogProper
           {translate('settings.title')}
         </h2>
 
-        <IconButton
-          icon={X}
-          label={translate('settings.close')}
-          onClick={closeSettings}
-        />
+        <IconButton icon={X} label={translate('settings.close')} onClick={closeSettings} />
       </header>
 
       <div className={styles.content}>

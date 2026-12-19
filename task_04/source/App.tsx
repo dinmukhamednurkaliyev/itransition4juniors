@@ -1,237 +1,45 @@
+import { Settings } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImagePlus, Plus, Settings, Trash2, X } from 'lucide-react';
-import { useRef, useState } from 'react';
 
-import { images } from './appearance/images/images';
-import { defaultMoves, generateMoveName } from './game/types';
-import appStyles from './App.module.css';
-import { Button } from './appearance/components/Button';
 import { IconButton } from './appearance/components/IconButton';
-import { TextInput } from './appearance/components/TextInput';
 import { Game } from './game/Game';
-import settingsStyles from './settings/SettingsDialog.module.css';
+import { defaultMoves } from './game/types';
+import { SettingsDialog } from './settings/SettingsDialog';
+import styles from './App.module.css';
 
 export default function App() {
   const { t: translate } = useTranslation();
-  const settingsDialog = useRef<HTMLDialogElement>(null);
-
   const [moves, setMoves] = useState(defaultMoves);
-  const [draftMoves, setDraftMoves] = useState(moves);
-
-  const isConfigurationValid =
-    draftMoves.length >= 3 &&
-    draftMoves.length % 2 !== 0 &&
-    draftMoves.every((move) => move.name.trim() !== '');
-
-  function openSettings() {
-    setDraftMoves(moves);
-    settingsDialog.current?.showModal();
-  }
-
-  function closeSettings() {
-    settingsDialog.current?.close();
-  }
-
-  function applySettings() {
-    if (!isConfigurationValid) {
-      return;
-    }
-
-    setMoves(draftMoves);
-    closeSettings();
-  }
-
-  function renameMove(moveId: string, newName: string) {
-    setDraftMoves((currentMoves) =>
-      currentMoves.map((move) => {
-        if (move.id === moveId) {
-          return { ...move, name: newName };
-        }
-
-        return move;
-      }),
-    );
-  }
-
-  function updateMoveImage(moveId: string, newImage: string | null) {
-    setDraftMoves((currentMoves) =>
-      currentMoves.map((move) => {
-        if (move.id === moveId) {
-          return { ...move, image: newImage };
-        }
-
-        return move;
-      }),
-    );
-  }
-
-  function uploadMoveImage(moveId: string, file: File) {
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateMoveImage(moveId, reader.result);
-      }
-    };
-
-    reader.readAsDataURL(file);
-  }
-
-  function addMove() {
-    const newMove = {
-      id: crypto.randomUUID(),
-      name: generateMoveName(),
-      image: null,
-    };
-
-    setDraftMoves((currentMoves) => [...currentMoves, newMove]);
-  }
-
-  function removeMove(moveId: string) {
-    setDraftMoves((currentMoves) => {
-      if (currentMoves.length <= 3) {
-        return currentMoves;
-      }
-
-      return currentMoves.filter((move) => move.id !== moveId);
-    });
-  }
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   return (
     <>
-      <header className={appStyles.header}>
-        <h1 className={appStyles.title}>{translate('game.title')}</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>{translate('game.title')}</h1>
 
         <IconButton
           icon={Settings}
           label={translate('settings.title')}
-          onClick={openSettings}
+          onClick={() => setIsSettingsOpen(true)}
         />
       </header>
 
-      <main className={appStyles.content}>
+      <main className={styles.content}>
         <Game moves={moves} />
       </main>
 
-      <footer className={appStyles.footer}>
+      <footer className={styles.footer}>
         <p>{translate('footer.description')}</p>
       </footer>
 
-      <dialog ref={settingsDialog} className={settingsStyles.dialog} aria-labelledby="settings-title">
-        <header className={settingsStyles.header}>
-          <h2 id="settings-title" className={settingsStyles.title}>
-            {translate('settings.title')}
-          </h2>
-
-          <IconButton
-            icon={X}
-            label={translate('settings.close')}
-            onClick={closeSettings}
-          />
-        </header>
-
-        <div className={settingsStyles.content}>
-          <section className={settingsStyles.section} aria-labelledby="settings-game-moves-title">
-            <header className={settingsStyles.sectionHeading}>
-              <h3 id="settings-game-moves-title" className={settingsStyles.sectionTitle}>
-                {translate('settings.gameMoves')}
-              </h3>
-
-              <p className={settingsStyles.sectionDescription}>
-                {translate('settings.gameMovesDescription')}
-              </p>
-            </header>
-
-            {draftMoves.map((move, index) => {
-              const defaultImage =
-                defaultMoves.find((defaultMove) => defaultMove.id === move.id)?.image ?? null;
-
-              const hasCustomImage = move.image !== null && move.image !== defaultImage;
-
-              return (
-                <div key={move.id} className={settingsStyles.move}>
-                  <div className={settingsStyles.movePreview}>
-                    <img
-                      className={settingsStyles.moveImage}
-                      src={move.image ?? images.moves.unknown}
-                      alt=""
-                    />
-
-                    {hasCustomImage && (
-                      <IconButton
-                        icon={X}
-                        label={`${translate('settings.removeImage')}: ${move.name}`}
-                        tone="danger"
-                        size="compact"
-                        className={settingsStyles.removeImage}
-                        onClick={() => updateMoveImage(move.id, defaultImage)}
-                      />
-                    )}
-                  </div>
-
-                  <TextInput
-                    className={settingsStyles.moveName}
-                    aria-label={`${translate('settings.moveName')} ${index + 1}`}
-                    value={move.name}
-                    onChange={(event) => renameMove(move.id, event.target.value)}
-                  />
-
-                  <input
-                    id={`move-image-${move.id}`}
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    hidden
-                    onChange={(event) => {
-                      const file = event.currentTarget.files?.[0];
-
-                      if (file) {
-                        uploadMoveImage(move.id, file);
-                      }
-
-                      event.currentTarget.value = '';
-                    }}
-                  />
-
-                  <IconButton
-                    icon={ImagePlus}
-                    label={translate('settings.moveImage')}
-                    onClick={() => {
-                      document.getElementById(`move-image-${move.id}`)?.click();
-                    }}
-                  />
-
-                  <IconButton
-                    icon={Trash2}
-                    label={translate('settings.removeMove')}
-                    tone="danger"
-                    disabled={draftMoves.length <= 3}
-                    onClick={() => removeMove(move.id)}
-                  />
-                </div>
-              );
-            })}
-
-            <Button variant="primary" onClick={addMove}>
-              <Plus aria-hidden="true" />
-              {translate('settings.addMove')}
-            </Button>
-          </section>
-        </div>
-
-        <footer className={settingsStyles.footer}>
-          <Button onClick={closeSettings}>
-            {translate('settings.cancel')}
-          </Button>
-
-          <Button
-            variant="primary"
-            disabled={!isConfigurationValid}
-            onClick={applySettings}
-          >
-            {translate('settings.apply')}
-          </Button>
-        </footer>
-      </dialog>
+      {isSettingsOpen && (
+        <SettingsDialog
+          moves={moves}
+          onApply={setMoves}
+          onClose={() => setIsSettingsOpen(false)}
+        />
+      )}
     </>
   );
 }

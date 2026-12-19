@@ -1,0 +1,129 @@
+import { X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { Button } from '../appearance/components/Button';
+import { IconButton } from '../appearance/components/IconButton';
+import { generateMoveName } from '../game/types';
+import type { GameMove } from '../game/types';
+import { GameMovesSettings } from './GameMovesSettings';
+import styles from './SettingsDialog.module.css';
+
+type SettingsDialogProperties = {
+  moves: GameMove[];
+  onApply: (moves: GameMove[]) => void;
+  onClose: () => void;
+};
+
+export function SettingsDialog({ moves, onApply, onClose }: SettingsDialogProperties) {
+  const { t: translate } = useTranslation();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [draftMoves, setDraftMoves] = useState(moves);
+
+  const isConfigurationValid =
+    draftMoves.length >= 3 &&
+    draftMoves.length % 2 !== 0 &&
+    draftMoves.every((move) => move.name.trim() !== '');
+
+  useEffect(() => {
+    if (dialog.current && !dialog.current.open) {
+      dialog.current.showModal();
+    }
+  }, []);
+
+  function closeSettings() {
+    dialog.current?.close();
+  }
+
+  function applySettings() {
+    if (!isConfigurationValid) {
+      return;
+    }
+
+    onApply(draftMoves);
+    closeSettings();
+  }
+
+  function renameMove(moveId: string, newName: string) {
+    setDraftMoves((currentMoves) =>
+      currentMoves.map((move) => {
+        if (move.id === moveId) {
+          return { ...move, name: newName };
+        }
+
+        return move;
+      }),
+    );
+  }
+
+  function updateMoveImage(moveId: string, newImage: string | null) {
+    setDraftMoves((currentMoves) =>
+      currentMoves.map((move) => {
+        if (move.id === moveId) {
+          return { ...move, image: newImage };
+        }
+
+        return move;
+      }),
+    );
+  }
+
+  function addMove() {
+    const newMove = {
+      id: crypto.randomUUID(),
+      name: generateMoveName(),
+      image: null,
+    };
+
+    setDraftMoves((currentMoves) => [...currentMoves, newMove]);
+  }
+
+  function removeMove(moveId: string) {
+    setDraftMoves((currentMoves) => {
+      if (currentMoves.length <= 3) {
+        return currentMoves;
+      }
+
+      return currentMoves.filter((move) => move.id !== moveId);
+    });
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      className={styles.dialog}
+      aria-labelledby="settings-title"
+      onClose={onClose}
+    >
+      <header className={styles.header}>
+        <h2 id="settings-title" className={styles.title}>
+          {translate('settings.title')}
+        </h2>
+
+        <IconButton
+          icon={X}
+          label={translate('settings.close')}
+          onClick={closeSettings}
+        />
+      </header>
+
+      <div className={styles.content}>
+        <GameMovesSettings
+          moves={draftMoves}
+          onRename={renameMove}
+          onImageChange={updateMoveImage}
+          onAdd={addMove}
+          onRemove={removeMove}
+        />
+      </div>
+
+      <footer className={styles.footer}>
+        <Button onClick={closeSettings}>{translate('settings.cancel')}</Button>
+
+        <Button variant="primary" disabled={!isConfigurationValid} onClick={applySettings}>
+          {translate('settings.apply')}
+        </Button>
+      </footer>
+    </dialog>
+  );
+}

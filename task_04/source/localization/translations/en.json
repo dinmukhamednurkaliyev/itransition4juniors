@@ -11,6 +11,8 @@
   },
   "settings": {
     "title": "Settings",
+    "gameMoves": "Game moves",
+    "gameMovesDescription": "Manage moves, their names, images and order.",
     "moveName": "Move name",
     "addMove": "Add move",
     "removeMove": "Remove move",

@@ -146,85 +146,97 @@ export default function App() {
         </header>
 
         <div className="settings-content">
-          {draftMoves.map((move, index) => {
-            const defaultImage =
-              defaultMoves.find((defaultMove) => defaultMove.id === move.id)?.image ?? null;
+          <section className="settings-section" aria-labelledby="settings-game-moves-title">
+            <header className="settings-section-heading">
+              <h3 id="settings-game-moves-title" className="settings-section-title">
+                {translate('settings.gameMoves')}
+              </h3>
 
-            const hasCustomImage = move.image !== null && move.image !== defaultImage;
+              <p className="settings-section-description">
+                {translate('settings.gameMovesDescription')}
+              </p>
+            </header>
 
-            return (
-              <div key={move.id} className="settings-move">
-                <div className="settings-move-preview">
-                  <img
-                    className="settings-move-image"
-                    src={move.image ?? images.moves.unknown}
-                    alt=""
+            {draftMoves.map((move, index) => {
+              const defaultImage =
+                defaultMoves.find((defaultMove) => defaultMove.id === move.id)?.image ?? null;
+
+              const hasCustomImage = move.image !== null && move.image !== defaultImage;
+
+              return (
+                <div key={move.id} className="settings-move">
+                  <div className="settings-move-preview">
+                    <img
+                      className="settings-move-image"
+                      src={move.image ?? images.moves.unknown}
+                      alt=""
+                    />
+
+                    {hasCustomImage && (
+                      <button
+                        type="button"
+                        className="button button-icon-only settings-move-image-remove  button-danger settings-move-image-remove"
+                        aria-label={`${translate('settings.removeImage')}: ${move.name}`}
+                        onClick={() => updateMoveImage(move.id, defaultImage)}
+                      >
+                        <X size={12} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+
+                  <input
+                    type="text"
+                    className="settings-move-name"
+                    aria-label={`${translate('settings.moveName')} ${index + 1}`}
+                    value={move.name}
+                    onChange={(event) => renameMove(move.id, event.target.value)}
                   />
 
-                  {hasCustomImage && (
-                    <button
-                      type="button"
-                      className="button button-icon-only settings-move-image-remove  button-danger settings-move-image-remove"
-                      aria-label={`${translate('settings.removeImage')}: ${move.name}`}
-                      onClick={() => updateMoveImage(move.id, defaultImage)}
-                    >
-                      <X size={12} aria-hidden="true" />
-                    </button>
-                  )}
+                  <input
+                    id={`move-image-${move.id}`}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                    onChange={(event) => {
+                      const file = event.currentTarget.files?.[0];
+
+                      if (file) {
+                        uploadMoveImage(move.id, file);
+                      }
+
+                      event.currentTarget.value = '';
+                    }}
+                  />
+
+                  <button
+                    type="button"
+                    className="button button-icon-only"
+                    aria-label={translate('settings.moveImage')}
+                    onClick={() => {
+                      document.getElementById(`move-image-${move.id}`)?.click();
+                    }}
+                  >
+                    <ImagePlus aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    className="button button-icon-only button-danger"
+                    aria-label={translate('settings.removeMove')}
+                    disabled={draftMoves.length <= 3}
+                    onClick={() => removeMove(move.id)}
+                  >
+                    <Trash2 aria-hidden="true" />
+                  </button>
                 </div>
+              );
+            })}
 
-                <input
-                  type="text"
-                  className="settings-move-name"
-                  aria-label={`${translate('settings.moveName')} ${index + 1}`}
-                  value={move.name}
-                  onChange={(event) => renameMove(move.id, event.target.value)}
-                />
-
-                <input
-                  id={`move-image-${move.id}`}
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  hidden
-                  onChange={(event) => {
-                    const file = event.currentTarget.files?.[0];
-
-                    if (file) {
-                      uploadMoveImage(move.id, file);
-                    }
-
-                    event.currentTarget.value = '';
-                  }}
-                />
-
-                <button
-                  type="button"
-                  className="button button-icon-only"
-                  aria-label={translate('settings.moveImage')}
-                  onClick={() => {
-                    document.getElementById(`move-image-${move.id}`)?.click();
-                  }}
-                >
-                  <ImagePlus aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  className="button button-icon-only button-danger"
-                  aria-label={translate('settings.removeMove')}
-                  disabled={draftMoves.length <= 3}
-                  onClick={() => removeMove(move.id)}
-                >
-                  <Trash2 aria-hidden="true" />
-                </button>
-              </div>
-            );
-          })}
-
-          <button type="button" className="button button-primary" onClick={addMove}>
-            <Plus aria-hidden="true" />
-            {translate('settings.addMove')}
-          </button>
+            <button type="button" className="button button-primary" onClick={addMove}>
+              <Plus aria-hidden="true" />
+              {translate('settings.addMove')}
+            </button>
+          </section>
         </div>
 
         <footer className="settings-footer">

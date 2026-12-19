@@ -7,6 +7,7 @@ import { defaultMoves, generateMoveName } from './game/types';
 import appStyles from './App.module.css';
 import { Button } from './appearance/components/Button';
 import { IconButton } from './appearance/components/IconButton';
+import { TextInput } from './appearance/components/TextInput';
 import gameStyles from './game/Game.module.css';
 import settingsStyles from './settings/SettingsDialog.module.css';
 
@@ -183,8 +184,7 @@ export default function App() {
                     )}
                   </div>
 
-                  <input
-                    type="text"
+                  <TextInput
                     className={settingsStyles.moveName}
                     aria-label={`${translate('settings.moveName')} ${index + 1}`}
                     value={move.name}

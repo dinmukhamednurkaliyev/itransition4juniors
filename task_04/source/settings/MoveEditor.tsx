@@ -1,4 +1,5 @@
-import { ImagePlus, Trash2, X } from 'lucide-react';
+import { useSortable } from '@dnd-kit/react/sortable';
+import { GripVertical, ImagePlus, Trash2, X } from 'lucide-react';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -28,6 +29,13 @@ export function MoveEditor({
 }: MoveEditorProperties) {
   const { t: translate } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
+  const dragHandle = useRef<HTMLButtonElement>(null);
+
+  const { ref } = useSortable({
+    id: move.id,
+    index,
+    handle: dragHandle,
+  });
 
   const defaultImage =
     defaultMoves.find((defaultMove) => defaultMove.id === move.id)?.image ?? null;
@@ -47,7 +55,14 @@ export function MoveEditor({
   }
 
   return (
-    <div className={styles.editor}>
+    <div ref={ref} className={styles.editor}>
+      <IconButton
+        ref={dragHandle}
+        icon={GripVertical}
+        label={`${translate('settings.reorderMove')}: ${move.name}`}
+        className={styles.dragHandle}
+      />
+
       <div className={styles.preview}>
         <img className={styles.image} src={move.image ?? images.moves.unknown} alt="" />
 

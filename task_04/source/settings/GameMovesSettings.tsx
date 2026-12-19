@@ -1,3 +1,5 @@
+import { DragDropProvider } from '@dnd-kit/react';
+import { isSortable } from '@dnd-kit/react/sortable';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +14,7 @@ type GameMovesSettingsProperties = {
   onImageChange: (moveId: string, image: string | null) => void;
   onAdd: () => void;
   onRemove: (moveId: string) => void;
+  onReorder: (fromIndex: number, toIndex: number) => void;
 };
 
 export function GameMovesSettings({
@@ -20,6 +23,7 @@ export function GameMovesSettings({
   onImageChange,
   onAdd,
   onRemove,
+  onReorder,
 }: GameMovesSettingsProperties) {
   const { t: translate } = useTranslation();
 
@@ -33,17 +37,35 @@ export function GameMovesSettings({
         <p className={styles.description}>{translate('settings.gameMovesDescription')}</p>
       </header>
 
-      {moves.map((move, index) => (
-        <MoveEditor
-          key={move.id}
-          move={move}
-          index={index}
-          canRemove={moves.length > 3}
-          onRename={onRename}
-          onImageChange={onImageChange}
-          onRemove={onRemove}
-        />
-      ))}
+      <DragDropProvider
+        onDragEnd={(event) => {
+          if (event.canceled) {
+            return;
+          }
+
+          const { source } = event.operation;
+
+          if (isSortable(source)) {
+            const { initialIndex, index } = source;
+
+            if (initialIndex !== index) {
+              onReorder(initialIndex, index);
+            }
+          }
+        }}
+      >
+        {moves.map((move, index) => (
+          <MoveEditor
+            key={move.id}
+            move={move}
+            index={index}
+            canRemove={moves.length > 3}
+            onRename={onRename}
+            onImageChange={onImageChange}
+            onRemove={onRemove}
+          />
+        ))}
+      </DragDropProvider>
 
       <Button variant="primary" onClick={onAdd}>
         <Plus aria-hidden="true" />

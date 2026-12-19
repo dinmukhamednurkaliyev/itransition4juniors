@@ -1,8 +1,8 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithRef } from 'react';
 
 import styles from './Button.module.css';
 
-type ButtonProperties = ComponentPropsWithoutRef<'button'> & {
+type ButtonProperties = ComponentPropsWithRef<'button'> & {
   variant?: 'primary' | 'secondary' | 'ghost';
   tone?: 'default' | 'danger';
 };

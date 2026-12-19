@@ -16,6 +16,7 @@
     "moveName": "Move name",
     "addMove": "Add move",
     "removeMove": "Remove move",
+    "reorderMove": "Reorder move",
     "cancel": "Cancel",
     "apply": "Apply",
     "moveImage": "Move image",

@@ -88,6 +88,21 @@ export function SettingsDialog({ moves, onApply, onClose }: SettingsDialogProper
     });
   }
 
+  function reorderMoves(fromIndex: number, toIndex: number) {
+    setDraftMoves((currentMoves) => {
+      const reorderedMoves = [...currentMoves];
+      const [movedMove] = reorderedMoves.splice(fromIndex, 1);
+
+      if (!movedMove) {
+        return currentMoves;
+      }
+
+      reorderedMoves.splice(toIndex, 0, movedMove);
+
+      return reorderedMoves;
+    });
+  }
+
   return (
     <dialog
       ref={dialog}
@@ -114,6 +129,7 @@ export function SettingsDialog({ moves, onApply, onClose }: SettingsDialogProper
           onImageChange={updateMoveImage}
           onAdd={addMove}
           onRemove={removeMove}
+          onReorder={reorderMoves}
         />
       </div>
 

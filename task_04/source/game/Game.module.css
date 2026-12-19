@@ -20,15 +20,6 @@
     width: 100%;
   }
 
-  @media (width >= 768px) {
-    .moves {
-      flex-direction: row;
-      gap: var(--spacing-6);
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-  }
-
   .mode {
     font-size: var(--font-size-caption);
     font-weight: var(--font-weight-semibold);
@@ -41,7 +32,26 @@
     font-weight: var(--font-weight-bold);
   }
 
+  .title[data-result='win'] {
+    color: var(--color-success);
+  }
+
+  .title[data-result='lose'] {
+    color: var(--color-danger);
+  }
+
+  .title[data-result='draw'] {
+    color: var(--color-text-secondary);
+  }
+
   @media (width >= 768px) {
+    .moves {
+      flex-direction: row;
+      gap: var(--spacing-6);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     .title {
       font-size: var(--font-size-heading);
     }

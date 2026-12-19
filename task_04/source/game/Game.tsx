@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '../appearance/components/Button';
 import { MoveCard } from './MoveCard';
+import { RoundOutcome } from './RoundOutcome';
 import { getRoundResult } from './rules';
 import type { GameMove, RoundResult } from './types';
 import styles from './Game.module.css';
@@ -43,21 +43,9 @@ export function Game({ moves }: GameProperties) {
       <div className={styles.heading}>
         <p className={styles.mode}>{translate('game.mode')}</p>
 
-        <h2 className={styles.title} aria-live="polite">
+        <h2 className={styles.title} data-result={round?.result} aria-live="polite">
           {round === null ? translate('game.chooseMove') : translate(`game.result.${round.result}`)}
         </h2>
-
-        {round !== null && (
-          <>
-            <p>
-              {translate('game.playerMove')}: {round.playerMove.name}
-            </p>
-
-            <p>
-              {translate('game.computerMove')}: {round.computerMove.name}
-            </p>
-          </>
-        )}
       </div>
 
       {round === null ? (
@@ -67,9 +55,11 @@ export function Game({ moves }: GameProperties) {
           ))}
         </div>
       ) : (
-        <Button variant="primary" onClick={startNextRound}>
-          {translate('game.playAgain')}
-        </Button>
+        <RoundOutcome
+          playerMove={round.playerMove}
+          computerMove={round.computerMove}
+          onPlayAgain={startNextRound}
+        />
       )}
     </section>
   );

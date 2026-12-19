@@ -1,3 +1,4 @@
+import { PointerSensor, PointerActivationConstraints } from '@dnd-kit/dom';
 import { DragDropProvider } from '@dnd-kit/react';
 import { isSortable } from '@dnd-kit/react/sortable';
 import { Plus } from 'lucide-react';
@@ -38,6 +39,16 @@ export function GameMovesSettings({
       </header>
 
       <DragDropProvider
+        sensors={(defaults) => [
+          ...defaults.filter((sensor) => sensor !== PointerSensor),
+          PointerSensor.configure({
+            activationConstraints: [
+              new PointerActivationConstraints.Distance({
+                value: 5,
+              }),
+            ],
+          }),
+        ]}
         onDragEnd={(event) => {
           if (event.canceled) {
             return;

@@ -8,7 +8,7 @@ import appStyles from './App.module.css';
 import { Button } from './appearance/components/Button';
 import { IconButton } from './appearance/components/IconButton';
 import { TextInput } from './appearance/components/TextInput';
-import gameStyles from './game/Game.module.css';
+import { Game } from './game/Game';
 import settingsStyles from './settings/SettingsDialog.module.css';
 
 export default function App() {
@@ -110,22 +110,7 @@ export default function App() {
       </header>
 
       <main className={appStyles.content}>
-        <section className={gameStyles.game}>
-          <div className={gameStyles.heading}>
-            <p className={gameStyles.mode}>{translate('game.mode')}</p>
-            <h2 className={gameStyles.title}>{translate('game.chooseMove')}</h2>
-          </div>
-
-          <div className={gameStyles.moves}>
-            {moves.map((move) => (
-              <Button key={move.id} className={gameStyles.move}>
-                <img className={gameStyles.image} src={move.image ?? images.moves.unknown} alt="" />
-
-                {move.name}
-              </Button>
-            ))}
-          </div>
-        </section>
+        <Game moves={moves} />
       </main>
 
       <footer className={appStyles.footer}>

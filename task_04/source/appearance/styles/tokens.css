@@ -13,11 +13,6 @@
   --font-size-heading: 2rem;
   --font-size-display: 2.5rem;
 
-  /* Typography — responsive roles */
-
-  --font-size-app-title: var(--font-size-body);
-  --font-size-game-title: var(--font-size-subheading);
-
   /* Typography — font weight */
 
   --font-weight-regular: 400;
@@ -44,16 +39,9 @@
   --spacing-16: 4rem;
   --spacing-20: 5rem;
 
-  /* Spacing — responsive roles */
-
-  --spacing-game-moves: var(--spacing-3);
-
   /* Component sizes */
 
   --size-button-minimum: 2.75rem;
-  --size-game-move-width: 100%;
-  --size-game-move-min-height: 4rem;
-  --size-game-move-image: 2.5rem;
 
   /* Border radius */
 
@@ -84,15 +72,4 @@
   --color-danger: #dc2626;
   --color-danger-hover: #b91c1c;
   --color-danger-surface: #fef2f2;
-}
-
-@media (width >= 768px) {
-  :root {
-    --font-size-app-title: var(--font-size-section);
-    --font-size-game-title: var(--font-size-heading);
-    --spacing-game-moves: var(--spacing-6);
-    --size-game-move-width: 9.5rem;
-    --size-game-move-min-height: 9rem;
-    --size-game-move-image: 4rem;
-  }
 }

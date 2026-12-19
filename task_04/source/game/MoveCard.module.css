@@ -1,0 +1,32 @@
+@layer features {
+  .card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-3);
+    width: 100%;
+    min-height: 4rem;
+    border-radius: var(--border-radius-extra-large);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .image {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+  }
+
+  @media (width >= 768px) {
+    .card {
+      flex-direction: column;
+      width: 9.5rem;
+      min-height: 9rem;
+    }
+
+    .image {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+}
